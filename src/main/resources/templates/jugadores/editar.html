@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Jugador - Regata Online</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script>
+        function logFormSubmit(formId) {
+            const form = document.getElementById(formId);
+            form.addEventListener('submit', function(e) {
+                console.log('🚀 SUBMIT EDITAR JUGADOR DETECTADO');
+                const formData = new FormData(this);
+                for (let [key, value] of formData.entries()) {
+                    console.log(`JUGADOR EDIT FIELD: ${key} = ${value}`);
+                }
+            });
+        }
+    </script>
+    </head>
+<body onload="logFormSubmit('editarJugadorForm')">
+    <h1>🧑‍💼 EDITAR JUGADOR</h1>
+    
+    <form action="/jugadores/guardar" method="post" id="editarJugadorForm">
+        <!-- ID oculto para actualizar -->
+        <input type="hidden" name="id" th:value="${jugador.id}">
+
+        <p>
+            <label>Nombre:</label><br>
+            <input type="text" name="nombre" th:value="${jugador.nombre}" required>
+        </p>
+        
+        <p>
+            <label>Email:</label><br>
+            <input type="email" name="email" th:value="${jugador.email}" required>
+        </p>
+        
+        <p>
+            <label>Puntos:</label><br>
+            <input type="number" name="puntosTotales" th:value="${jugador.puntosTotales}">
+        </p>
+        
+        <p>
+            <button type="submit" id="btnEditarJugador">💾 GUARDAR CAMBIOS</button>
+        </p>
+    </form>
+    
+    <p><a href="/jugadores">← Volver a Jugadores</a></p>
+</body>
+</html>

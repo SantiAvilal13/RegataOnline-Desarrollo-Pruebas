@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Jugador - Regata Online</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>🧑‍💼 CREAR JUGADOR</h1>
+    
+    <form action="/jugadores/guardar" method="post" id="crearJugadorForm">
+        <p>
+            <label>Nombre:</label><br>
+            <input type="text" name="nombre" value="" required>
+        </p>
+        
+        <p>
+            <label>Email:</label><br>
+            <input type="email" name="email" value="" required>
+        </p>
+        
+        <p>
+            <label>Puntos:</label><br>
+            <input type="number" name="puntosTotales" value="0">
+        </p>
+        
+        <p>
+            <button type="submit" id="btnCrearJugador">🚀 CREAR JUGADOR</button>
+        </p>
+    </form>
+    
+    <p><a href="/jugadores">← Volver a Jugadores</a></p>
+    
+    <script>
+        console.log('🔥 CREAR JUGADOR SCRIPT CARGADO');
+        
+        document.getElementById('btnCrearJugador').addEventListener('click', function(e) {
+            console.log('🔥🔥🔥 CLICK EN CREAR JUGADOR DETECTADO 🔥🔥🔥');
+            console.log('Formulario:', document.getElementById('crearJugadorForm'));
+            console.log('Action:', document.getElementById('crearJugadorForm').action);
+            console.log('Method:', document.getElementById('crearJugadorForm').method);
+        });
+        
+        document.getElementById('crearJugadorForm').addEventListener('submit', function(e) {
+            console.log('🚀🚀🚀 SUBMIT CREAR JUGADOR DETECTADO 🚀🚀🚀');
+            const formData = new FormData(this);
+            for (let [key, value] of formData.entries()) {
+                console.log(`JUGADOR FIELD: ${key} = ${value}`);
+            }
+        });
+    </script>
+</body>
+</html>

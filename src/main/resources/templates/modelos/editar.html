@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Modelo - Regata Online</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script>
+        function logFormSubmit(formId) {
+            const form = document.getElementById(formId);
+            form.addEventListener('submit', function(e) {
+                console.log('🚀 SUBMIT EDITAR MODELO DETECTADO');
+                const formData = new FormData(this);
+                for (let [key, value] of formData.entries()) {
+                    console.log(`MODELO EDIT FIELD: ${key} = ${value}`);
+                }
+            });
+        }
+    </script>
+</head>
+<body onload="logFormSubmit('editarModeloForm')">
+    <h1>⚙️ EDITAR MODELO</h1>
+
+    <form action="/modelos/guardar" method="post" id="editarModeloForm">
+        <!-- ID oculto para actualizar -->
+        <input type="hidden" name="id" th:value="${modelo.id}">
+
+        <p>
+            <label>Nombre del Modelo *</label><br>
+            <input type="text" name="nombre" th:value="${modelo.nombre}" required>
+        </p>
+
+        <p>
+            <label>Color *</label><br>
+            <select name="color" required>
+                <option value="">Selecciona un color</option>
+                <option value="Azul" th:selected="${modelo.color == 'Azul'}">Azul</option>
+                <option value="Rojo" th:selected="${modelo.color == 'Rojo'}">Rojo</option>
+                <option value="Verde" th:selected="${modelo.color == 'Verde'}">Verde</option>
+                <option value="Amarillo" th:selected="${modelo.color == 'Amarillo'}">Amarillo</option>
+                <option value="Blanco" th:selected="${modelo.color == 'Blanco'}">Blanco</option>
+                <option value="Negro" th:selected="${modelo.color == 'Negro'}">Negro</option>
+                <option value="Gris" th:selected="${modelo.color == 'Gris'}">Gris</option>
+                <option value="Dorado" th:selected="${modelo.color == 'Dorado'}">Dorado</option>
+                <option value="Celeste" th:selected="${modelo.color == 'Celeste'}">Celeste</option>
+                <option value="Marrón" th:selected="${modelo.color == 'Marrón'}">Marrón</option>
+            </select>
+        </p>
+
+        <p>
+            <label>Velocidad Máxima (km/h) *</label><br>
+            <input type="number" name="velocidadMaxima" th:value="${modelo.velocidadMaxima}" min="1" max="200" step="1" required>
+        </p>
+
+        <p>
+            <label>Descripción</label><br>
+            <textarea name="descripcion" rows="3" th:text="${modelo.descripcion}"></textarea>
+        </p>
+
+        <p>
+            <label>Resistencia (puntos) *</label><br>
+            <input type="number" name="resistencia" th:value="${modelo.resistencia}" min="1" max="100" step="1" required>
+        </p>
+
+        <p>
+            <label>Maniobrabilidad (puntos) *</label><br>
+            <input type="number" name="maniobrabilidad" th:value="${modelo.maniobrabilidad}" min="1" max="100" step="1" required>
+        </p>
+
+        <p>
+            <button type="submit" id="btnEditarModelo">💾 GUARDAR CAMBIOS</button>
+        </p>
+    </form>
+
+    <p><a href="/modelos">← Volver a Modelos</a></p>
+</body>
+</html>

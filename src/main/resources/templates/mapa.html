@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mapa de Regata - Regata Online</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>🗺️ Mapa de la Regata</h1>
+    
+    <div class="mapa-container">
+        <div class="mapa-grid" id="mapaGrid">
+            <!-- El mapa se genera con JavaScript -->
+        </div>
+    </div>
+    
+    <div class="leyenda">
+        <h3>Leyenda:</h3>
+        <div class="leyenda-item">
+            <div class="leyenda-color agua"></div>
+            <span><strong>Agua (vacías):</strong> En esta celda los barcos pueden navegar sin restricciones.</span>
+        </div>
+        <div class="leyenda-item">
+            <div class="leyenda-color pared"></div>
+            <span><strong>Pared (x):</strong> Si un barco llega a una celda de este tipo, es destruido y pierde el juego.</span>
+        </div>
+        <div class="leyenda-item">
+            <div class="leyenda-color meta"></div>
+            <span><strong>Meta (M):</strong> Si un barco llega a esta celda, termina el trayecto. Si llegó primero, gana la carrera igual a que si fuera agua.</span>
+        </div>
+        <div class="leyenda-item">
+            <div class="leyenda-color puerto"></div>
+            <span><strong>Puerto (P):</strong> Si un barco llega a esta celda, puede ocupar este espacio. Después de iniciado el juego, se trata igual a que si fuera agua.</span>
+        </div>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <a href="/" class="nav-link">🏠 Inicio</a>
+        <a href="/jugadores" class="nav-link">👥 Jugadores</a>
+        <a href="/modelos" class="nav-link">⚙️ Modelos</a>
+        <a href="/barcos" class="nav-link">⛵ Barcos</a>
+    </div>
+    
+    <script>
+        // Mapa basado en la imagen proporcionada
+        const mapaData = [
+            ['x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x'],
+            ['x',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','x'],
+            ['x',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','x'],
+            ['x',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','x'],
+            ['x',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','x'],
+            ['x',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','x'],
+            ['x',' ',' ',' ',' ','x','x','x','x','x','x',' ',' ',' ',' ',' ',' ','x'],
+            ['x',' ',' ',' ',' ','x','x','x','x','x','x',' ',' ',' ',' ',' ',' ','x'],
+            ['x',' ',' ',' ',' ','x','x','x','x','x','x',' ',' ',' ',' ',' ',' ','x'],
+            ['x',' ',' ',' ',' ','x','x','x','x','x','x',' ',' ',' ',' ',' ',' ','x'],
+            ['x',' ',' ',' ',' ','x','x','x','x','x','x',' ',' ',' ',' ',' ',' ','x'],
+            ['x',' ',' ',' ',' ','x','x','x','x','x','x',' ',' ',' ',' ',' ',' ','x'],
+            ['x',' ',' ',' ',' ','x','x','x','x','x','x',' ',' ',' ',' ',' ',' ','x'],
+            ['x',' ',' ',' ',' ','x','x','x','x','x','x',' ',' ',' ',' ',' ',' ','x'],
+            ['x',' ',' ',' ',' ','x','x','x','x','x','x',' ',' ',' ',' ',' ',' ','x'],
+            ['x',' ',' ','P','P','P','x','x','x','x','x','M','M','M','M',' ',' ','x'],
+            ['x',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','x'],
+            ['x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x']
+        ];
+        
+        function generarMapa() {
+            const grid = document.getElementById('mapaGrid');
+            
+            for (let fila = 0; fila < mapaData.length; fila++) {
+                for (let col = 0; col < mapaData[fila].length; col++) {
+                    const celda = document.createElement('div');
+                    celda.className = 'celda';
+                    
+                    const valor = mapaData[fila][col];
+                    
+                    switch(valor) {
+                        case 'x':
+                            celda.classList.add('pared');
+                            celda.textContent = 'X';
+                            break;
+                        case 'M':
+                            celda.classList.add('meta');
+                            celda.textContent = 'M';
+                            break;
+                        case 'P':
+                            celda.classList.add('puerto');
+                            celda.textContent = 'P';
+                            break;
+                        default:
+                            celda.classList.add('agua');
+                            celda.textContent = '';
+                    }
+                    
+                    grid.appendChild(celda);
+                }
+            }
+        }
+        
+        // Generar el mapa al cargar la página
+        document.addEventListener('DOMContentLoaded', generarMapa);
+        
+        console.log('🗺️ Mapa de regata cargado correctamente');
+    </script>
+</body>
+</html>

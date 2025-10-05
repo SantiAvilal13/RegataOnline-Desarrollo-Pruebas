@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Barco - Regata Online</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>⛵ CREAR BARCO</h1>
+    
+    <form action="/barcos/guardar" method="post" id="crearBarcoForm">
+        <p>
+            <label>Nombre:</label><br>
+            <input type="text" name="nombre" value="" required>
+        </p>
+        
+        <p>
+            <label>Puntos Ganados:</label><br>
+            <input type="number" name="puntosGanados" value="0">
+        </p>
+        
+        <p>
+            <label>Jugador ID:</label><br>
+            <input type="number" name="jugador.id" value="1" required>
+        </p>
+        
+        <p>
+            <label>Modelo ID:</label><br>
+            <input type="number" name="modelo.id" value="1" required>
+        </p>
+        
+        <p>
+            <button type="submit" id="btnCrearBarco">🚀 CREAR BARCO</button>
+        </p>
+    </form>
+    
+    <p><a href="/barcos">← Volver a Barcos</a></p>
+    
+    <script>
+        console.log('🔥 CREAR BARCO SCRIPT CARGADO');
+        
+        document.getElementById('btnCrearBarco').addEventListener('click', function(e) {
+            console.log('🔥🔥🔥 CLICK EN CREAR BARCO DETECTADO 🔥🔥🔥');
+            console.log('Formulario:', document.getElementById('crearBarcoForm'));
+            console.log('Action:', document.getElementById('crearBarcoForm').action);
+            console.log('Method:', document.getElementById('crearBarcoForm').method);
+        });
+        
+        document.getElementById('crearBarcoForm').addEventListener('submit', function(e) {
+            console.log('🚀🚀🚀 SUBMIT CREAR BARCO DETECTADO 🚀🚀🚀');
+            const formData = new FormData(this);
+            for (let [key, value] of formData.entries()) {
+                console.log(`BARCO FIELD: ${key} = ${value}`);
+            }
+        });
+    </script>
+</body>
+</html>

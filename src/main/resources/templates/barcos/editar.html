@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Barco - Regata Online</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- Mantener Thymeleaf solo en inputs ocultos si es necesario -->
+</head>
+<body>
+    <h1>⛵ EDITAR BARCO</h1>
+    
+    <form action="/barcos/guardar" method="post" id="editarBarcoForm">
+        <!-- IDs ocultos para actualizar y mantener relaciones -->
+        <input type="hidden" name="id" id="barcoId">
+        <input type="hidden" name="jugador.id" th:value="${barco.jugador != null ? barco.jugador.id : ''}">
+        <input type="hidden" name="modelo.id" th:value="${barco.modelo != null ? barco.modelo.id : ''}">
+
+        <p>
+            <label>ID del Barco:</label><br>
+            <input type="text" id="barcoIdDisplay" readonly>
+        </p>
+
+        <p>
+            <label>Nombre:</label><br>
+            <!-- Evitar th en campos visibles -->
+            <input type="text" name="nombre" placeholder="Nombre del barco" required>
+        </p>
+        
+        <p>
+            <label>Puntos Ganados:</label><br>
+            <!-- Evitar th en campos visibles; valor por defecto 0 -->
+            <input type="number" name="puntosGanados" min="0" step="1" value="0">
+        </p>
+        
+        <!-- Se quitan campos visibles de IDs; el usuario no edita relaciones -->
+        
+        <p>
+            <button type="submit" id="btnActualizarBarco">🛠️ ACTUALIZAR BARCO</button>
+        </p>
+    </form>
+    
+    <p><a href="/barcos">← Volver a Barcos</a></p>
+    
+    <script>
+        // Tomar el ID del barco desde la URL /barcos/editar/{id} y ponerlo en el hidden
+        (function() {
+            try {
+                var match = window.location.pathname.match(/\/barcos\/editar\/(\d+)/);
+                if (match && match[1]) {
+                    document.getElementById('barcoId').value = match[1];
+                    var idDisplay = document.getElementById('barcoIdDisplay');
+                    if (idDisplay) { idDisplay.value = match[1]; }
+                    console.log('ID de barco detectado:', match[1]);
+                } else {
+                    console.warn('No se pudo detectar el ID de barco desde la URL.');
+                }
+            } catch (e) {
+                console.error('Error determinando ID desde URL:', e);
+            }
+        })();
+    </script>
+</body>
+</html>
